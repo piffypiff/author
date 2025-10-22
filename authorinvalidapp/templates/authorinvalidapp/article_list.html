@@ -11,18 +11,35 @@
         }
         h1 {
             color: #333;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
         }
         .article {
             background: white;
-            padding: 15px;
-            margin-bottom: 15px;
-            border-radius: 10px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .title {
+            margin: 0 0 10px 0;
+            color: #222;
         }
         .author {
-            color: #555;
+            color: #777;
             font-size: 14px;
+        }
+        .tags {
+            margin-top: 10px;
+        }
+        .tag {
+            display: inline-block;
+            background: #e0e0e0;
+            color: #333;
+            padding: 4px 10px;
+            margin-right: 6px;
+            margin-bottom: 6px;
+            border-radius: 20px;
+            font-size: 13px;
         }
     </style>
 </head>
@@ -31,9 +48,17 @@
 
     {% for article in articles %}
         <div class="article">
-            <h2>{{ article.title }}</h2>
+            <h2 class="title">{{ article.title }}</h2>
             <p class="author">Автор: {{ article.author.name }}</p>
             <p>{{ article.content }}</p>
+
+            {% if article.tags.all %}
+                <div class="tags">
+                    {% for tag in article.tags.all %}
+                        <span class="tag">{{ tag.name }}</span>
+                    {% endfor %}
+                </div>
+            {% endif %}
         </div>
     {% empty %}
         <p>Пока нет статей 😔</p>
